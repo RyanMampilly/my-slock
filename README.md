@@ -1,6 +1,8 @@
 # My slock config
 This is based on [slock](https://tools.suckless.org/slock/) with the [showtime](https://tools.suckless.org/slock/patches/showtime) and [bordercolors](https://tools.suckless.org/slock/patches/bordercolors/) patches and some of my own tweaks, to fix some compatability issues and to match my taste
 
+* Also requires libcairo to build
+
 Original README
 ```
 slock - simple screen locker
