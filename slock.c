@@ -151,7 +151,7 @@ refresh(Display *dpy, Window win , int screen, struct tm time, cairo_t* cr, cair
         sprintf(tm,"%02d:%02d",time.tm_hour,time.tm_min);
     }
 	XClearWindow(dpy, win);
-    cairo_set_source_rgb(cr, textcolorred, textcolorgreen, textcolorblue);
+    cairo_set_source_rgb(cr, red, green, blue);
 	cairo_select_font_face(cr, textfamily, CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
     cairo_set_font_size(cr, textsize);
     cairo_text_extents(cr, tm, &xtents);
@@ -243,7 +243,7 @@ readpw(Display *dpy, struct xrandr *rr, struct lock **locks, int nscreens,
 				    (len + num < sizeof(passwd))) {
 					memcpy(passwd + len, buf, num);
 					len += num;
-				} else if (buf[0] == '\025') { /* ctrl-u clears input */
+				} else if (buf[0] == '\025' || buf[0] == '\027') { /* ctrl-u or ctrl-w clears input */
 					explicit_bzero(&passwd, sizeof(passwd));
 					len = 0;
 				}
