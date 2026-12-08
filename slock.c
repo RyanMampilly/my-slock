@@ -92,6 +92,25 @@ dontkillme(void)
 			die("slock: fclose %s: %s\n", oomfile, strerror(errno));
 	}
 }
+
+/* For checking battery and changing clock text accordingly */
+static int
+checkac(void) {
+    int ac_status = 0;
+    FILE *f = fopen("/sys/class/power_supply/AC/online", "r");
+
+    if (f == NULL) {
+        fprintf(stderr, "slock: unable to determine AC status\n");
+    } else {
+        if (!fscanf(f, "%d", &ac_status)) {
+            fprintf(stderr, "slock: error when determining AC status\n");
+        }
+    }
+    if (fclose(f)) {
+        fprintf(stderr, "slock: error when closing AC file: errno %d\n", errno);
+    }
+    return ac_status;
+}
 #endif
 
 static const char *
@@ -151,7 +170,11 @@ refresh(Display *dpy, Window win , int screen, struct tm time, cairo_t* cr, cair
         sprintf(tm,"%02d:%02d",time.tm_hour,time.tm_min);
     }
 	XClearWindow(dpy, win);
-    cairo_set_source_rgb(cr, red, green, blue);
+    if (checkac()) {
+        cairo_set_source_rgb(cr, red + ac_clr, green + ac_clr, blue + ac_clr);
+    } else {
+        cairo_set_source_rgb(cr, red, green, blue);
+    }
 	cairo_select_font_face(cr, textfamily, CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
     cairo_set_font_size(cr, textsize);
     cairo_text_extents(cr, tm, &xtents);

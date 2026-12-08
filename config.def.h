@@ -21,3 +21,4 @@ static const char* textfamily="monospace";
 static const double red=0.5;
 static const double green=0.5;
 static const double blue=0.5;
+static const double ac_clr=0.5; // brightness increase of clock when AC is plugged in
