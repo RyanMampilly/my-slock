@@ -16,6 +16,7 @@ static const int border_width = 16;
 
 /* font settings for the time text */
 static const int twelvehr=1;
+static const int clockrate=5;
 static const float textsize=64.0;
 static const char* textfamily="monospace";
 static const double red=0.5;

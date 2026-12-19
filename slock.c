@@ -203,7 +203,7 @@ displayTime(void* input)
 	 refresh(displayData->dpy, displayData->locks[k]->win, displayData->locks[k]->screen, tm,displayData->crs[k],displayData->surfaces[k]);
 	 }
  pthread_mutex_unlock(&mutex);
- sleep(5);
+ sleep(clockrate);
  }
  return NULL;
 }
