@@ -166,7 +166,7 @@ refresh(Display *dpy, Window win , int screen, struct tm time, cairo_t* cr, cair
             else sprintf(tm,"%02d:%02d AM",time.tm_hour,time.tm_min);
         } else {
             if (time.tm_hour == 12) sprintf(tm,"12:%02d PM",time.tm_min);
-            else sprintf(tm,"%02d:%02d PM",time.tm_hour,time.tm_min);
+            else sprintf(tm,"%02d:%02d PM",time.tm_hour-12,time.tm_min);
         }
     } else {
         sprintf(tm,"%02d:%02d",time.tm_hour,time.tm_min);
